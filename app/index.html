@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutrition Averages</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Daily Nutrition Averages</h1>
+  <p id="subtitle"></p>
+  <div class="controls">
+    <div class="periods" id="periods">
+      <button data-days="7">7 days</button>
+      <button data-days="30" class="active">30 days</button>
+      <button data-days="90">90 days</button>
+      <button data-days="365">Year</button>
+    </div>
+    <button id="copy-json" class="copy-btn">Copy JSON summary</button>
+  </div>
+</header>
+
+<main>
+  <section id="macros-section">
+    <h2>Macronutrients &amp; Energy</h2>
+    <div class="grid" id="macros"></div>
+  </section>
+  <section id="vitamins-section">
+    <h2>Vitamins</h2>
+    <div class="grid" id="vitamins"></div>
+  </section>
+  <section id="minerals-section">
+    <h2>Minerals</h2>
+    <div class="grid" id="minerals"></div>
+  </section>
+  <section id="other-section">
+    <h2>Other</h2>
+    <div class="grid" id="other"></div>
+  </section>
+</main>
+
+<div id="modal-overlay" class="hidden">
+  <div id="modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <div>
+        <h3 id="modal-title"></h3>
+        <p id="modal-period" class="modal-sub"></p>
+      </div>
+      <button id="modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div id="modal-stats" class="modal-stats"></div>
+    <div id="modal-chart"></div>
+    <p class="modal-legend">Bars: daily intake &nbsp;&middot;&nbsp; Line: 7-day moving average &nbsp;&middot;&nbsp; Dashed: trend</p>
+  </div>
+</div>
+
+<script src="nutrition_data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
